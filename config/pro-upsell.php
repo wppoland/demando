@@ -15,10 +15,6 @@ return [
     'sellable'   => true,
     'price_from' => 29,
     'currency'   => 'EUR',
-    'lead'       => [
-        'en' => 'Enquiry logging, auto-reply, attachments, routing and HTML templates. Feature-complete PRO.',
-        'pl' => 'Dziennik, automatyczna odpowiedź, załączniki, routing i szablony HTML. Kompletna wersja PRO.',
-    ],
     'features'   => [
         [
             'en' => ['title' => 'Enquiry log', 'desc' => 'Save every enquiry under WooCommerce > Enquiry Log with product, contact details and message.'],
