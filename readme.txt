@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.1.2
+Stable tag: 1.1.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,14 +17,14 @@ Demando adds an "Ask a question" button to your WooCommerce single product pages
 
 Nothing is stored in your database. Each enquiry is sent by email, and the shopper's address is used as the Reply-To header so you can answer straight from your inbox.
 
-The code is on GitHub at [github.com/wppoland/plogins-enquire](https://github.com/wppoland/plogins-enquire) if you want to read it, report a bug, or send a patch.
+The code is on GitHub at [github.com/wppoland/demando](https://github.com/wppoland/demando) if you want to read it, report a bug, or send a patch.
 
 = Documentation and links =
 
-* **Documentation**: [plogins.com/plogins-enquire/docs/](https://plogins.com/plogins-enquire/docs/)
-* **Plugin page**: [plogins.com/plogins-enquire/](https://plogins.com/plogins-enquire/)
-* **Source code**: [github.com/wppoland/plogins-enquire](https://github.com/wppoland/plogins-enquire)
-* **Bug reports and feature requests**: [github.com/wppoland/plogins-enquire/issues](https://github.com/wppoland/plogins-enquire/issues)
+* **Documentation**: [plogins.com/demando/docs/](https://plogins.com/demando/docs/)
+* **Plugin page**: [plogins.com/demando/](https://plogins.com/demando/)
+* **Source code**: [github.com/wppoland/demando](https://github.com/wppoland/demando)
+* **Bug reports and feature requests**: [github.com/wppoland/demando/issues](https://github.com/wppoland/demando/issues)
 
 
 = Features =
@@ -37,6 +37,33 @@ The code is on GitHub at [github.com/wppoland/plogins-enquire](https://github.co
 * Pick which of name, email and message are required, and edit the button, field labels, success/error text and email subject.
 * Settings live under WooCommerce > Product Enquiry.
 * The small CSS and JS load only on product pages. The plugin declares WooCommerce HPOS and Cart &amp; Checkout Blocks compatibility.
+
+== Demando Pro ==
+
+Demando Pro is a separate paid plugin that extends Demando.
+
+Included in Demando:
+
+* Ask a question button
+* Accessible dialog
+* Email delivery
+* One-click reply
+* Inline success and error
+
+Demando Pro adds:
+
+* Enquiry log
+* Automatic reply
+* File attachments
+* Recipient routing
+* HTML templates
+* Enquiry topics
+
+The free edition is not a trial and its features stay available without a time limit.
+
+* **Demando Pro** - [plogins.com/demando-pro/](https://plogins.com/demando-pro/)
+* **Compare editions and pricing** - [plogins.com/demando-pro/pricing/](https://plogins.com/demando-pro/pricing/)
+* **PRO documentation** - [plogins.com/demando-pro/docs/](https://plogins.com/demando-pro/docs/)
 
 == Installation ==
 
@@ -73,8 +100,9 @@ Yes. This plugin is compatible with WordPress Multisite. Network activate it or 
 
 == Screenshots ==
 
-1. The "Ask a question" form on a single product page.
-2. The WooCommerce > Product Enquiry settings page.
+1. Ask a question form opened from a product page.
+2. Settings under WooCommerce > Product Enquiry: recipient, button and form labels.
+3. The enquiry form on a phone.
 
 == External Services ==
 
@@ -85,6 +113,30 @@ Demando does not connect to any external service. Form submissions are sent to y
 Demando is fully translatable and ships the `demando.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
 == Changelog ==
+
+= 1.1.10 =
+* Removed an unused field from the PRO notice config that still carried old release wording.
+
+= 1.1.9 =
+* PRO notice on the settings screen: plainer wording and plain quotes in the feature cards.
+
+= 1.1.8 =
+* The settings screen intro names the plugin Demando (it still used the old name).
+
+= 1.1.7 =
+* Plugins list shows a shortcut to the settings screen.
+
+= 1.1.6 =
+* Fixed: an enquiry can only be sent about a product the visitor can see. Draft, private and password-protected products are refused like a missing product.
+
+= 1.1.5 =
+* Fixed: opening the enquiry form put keyboard focus on the Close button instead of the first field. The hidden spam-trap field counted as the first field; focus now goes to the first field a shopper can type in.
+
+= 1.1.4 =
+* Fixed: deleting the plugin on a multisite network now removes its settings from every site, not only the main one.
+
+= 1.1.3 =
+* Links point at the new plogins.com address and the renamed GitHub repository.
 
 = 1.1.2 =
 * The upgrade notice's "Coming soon" and "Get notified" labels are English source strings for every language; Polish sites used to get their own Polish source text, which translators in other languages then saw untranslated.

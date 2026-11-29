@@ -32,9 +32,21 @@ final class Settings implements HasHooks
     public function registerHooks(): void
     {
         add_action('admin_menu', [$this, 'addMenuPage']);
+        add_filter('plugin_action_links_' . plugin_basename(\Enquire\PLUGIN_FILE), [$this, 'actionLinks']);
         add_action('admin_init', [$this, 'registerSettings']);
         add_action('admin_enqueue_scripts', [$this, 'enqueueAssets']);
         $this->proUpsell()->registerHooks();
+    }
+
+    /**
+     * @param array<int|string, string> $links
+     * @return array<int|string, string>
+     */
+    public function actionLinks(array $links): array
+    {
+        array_unshift($links, sprintf('<a href="%s">%s</a>', esc_url(admin_url('admin.php?page=' . self::PAGE)), esc_html__('Product Enquiry', 'demando')));
+
+        return $links;
     }
 
     /**
@@ -112,7 +124,7 @@ final class Settings implements HasHooks
                 </span>
                 <div class="enquire-admin__intro-text">
                     <h2><?php esc_html_e('Let shoppers ask about a product before they buy', 'demando'); ?></h2>
-                    <p><?php esc_html_e('Enquire adds an “Ask a question” button to your single product pages. Clicking it opens an accessible form (name, email, message) that emails you the question with the product details, no data is stored.', 'demando'); ?></p>
+                    <p><?php esc_html_e('Demando adds an "Ask a question" button to your single product pages. Clicking it opens an accessible form (name, email, message) that emails you the question with the product details, no data is stored.', 'demando'); ?></p>
                 </div>
             </div>
 
@@ -204,6 +216,36 @@ final class Settings implements HasHooks
                             $this->textRow('error_message', __('Error message', 'demando'), __('Shown if the email cannot be sent (e.g. a server mail error). Keep it calm and ask them to retry.', 'demando'), $settings, $defaults);
                             $this->textRow('email_subject', __('Email subject', 'demando'), __('The subject line of the enquiry email you receive. {product} is replaced with the product name, so enquiries are easy to scan in your inbox.', 'demando'), $settings, $defaults);
                             ?>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="enquire-admin__section">
+                    <h2><?php esc_html_e('Ecosystem integrations', 'demando'); ?></h2>
+                    <table class="form-table" role="presentation">
+                        <tbody>
+                            <tr>
+                                <th scope="row">
+                                    <?php esc_html_e('Quotlet (Request a Quote)', 'demando'); ?>
+                                </th>
+                                <td>
+                                    <?php if (class_exists('\\Estimate\\Plugin')) : ?>
+                                        <p class="description" style="color:#007017;font-weight:600;">
+                                            <?php esc_html_e('Quotlet is active. Customers can request formal quotes for made-to-order or B2B items alongside product questions.', 'demando'); ?>
+                                        </p>
+                                    <?php else : ?>
+                                        <p class="description">
+                                            <?php
+                                            printf(
+                                                /* translators: %s: partner plugin name, linked to its search on the Add Plugins screen. */
+                                                esc_html__('Install %s to let customers request a formal price quote instead of purchasing directly.', 'demando'),
+                                                '<a href="' . esc_url(admin_url('plugin-install.php?s=' . rawurlencode('Quotlet - Request a Quote for WooCommerce') . '&tab=search&type=term')) . '">' . esc_html('Quotlet - Request a Quote for WooCommerce') . '</a>'
+                                            );
+                                            ?>
+                                        </p>
+                                    <?php endif; ?>
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
