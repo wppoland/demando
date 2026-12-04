@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Enquire - Product Enquiry Form for WooCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/demando\n"
-"POT-Creation-Date: 2026-11-28T09:21:01+00:00\n"
+"POT-Creation-Date: 2026-12-04T13:46:24+00:00\n"
 "PO-Revision-Date: 2026-06-15 12:00+0000\n"
 "Last-Translator: motylanogha <szatkowski.mariusz@gmail.com>\n"
 "Language-Team: Polish <pl@li.org>\n"
@@ -438,6 +438,12 @@ msgstr "Dotyczy: %s"
 #: templates/enquiry-form.php:83
 msgid "Leave this field empty"
 msgstr "Pozostaw to pole puste"
+
+#. translators: %s: link to the privacy notice
+#: src/Admin/Settings.php:424
+#, php-format
+msgid "What this plugin stores and sends is described at %s."
+msgstr ""
 
 #~ msgid ""
 #~ "Enquire adds an “Ask a question” button to your single product pages. "

@@ -112,6 +112,12 @@ Demando does not connect to any external service. Form submissions are sent to y
 
 Demando is fully translatable and ships the `demando.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
+== Privacy ==
+
+Demando does not store enquiries: the name, email address and message a visitor submits are emailed to the configured recipient (the site admin email by default) through your site's own mail setup, and nothing is sent to external services.
+
+Full details: [plogins.com/demando/privacy/](https://plogins.com/demando/privacy/)
+
 == Changelog ==
 
 = 1.1.10 =
