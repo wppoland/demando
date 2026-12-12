@@ -57,7 +57,10 @@
     background: var(--enquire-bg);
     color: var(--enquire-fg);
     box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
-    overflow: hidden;
+    /* A long form on a short screen scrolls inside the dialog, so Send stays reachable. */
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    overscroll-behavior: contain;
 }
 
 .enquire__dialog::backdrop {
@@ -330,8 +333,10 @@
     100% { transform: scale(1); opacity: 1; }
 }
 
+/* Dark colours only on sites that declare dark support (<meta name="color-scheme" content="... dark">); a light
+   theme keeps a light dialog on a phone in dark mode. */
 @media (prefers-color-scheme: dark) {
-    .enquire {
+    :root:has(meta[name="color-scheme"][content*="dark"]) .enquire {
         --enquire-ink: var(--wp--preset--color--contrast, #6fb2c9);
         --enquire-fg: #e7e9ee;
         --enquire-muted: #9aa1ac;
@@ -341,12 +346,12 @@
         --enquire-success: #6fb2c9;
     }
 
-    .enquire__submit.button.alt,
-    .enquire__submit {
+    :root:has(meta[name="color-scheme"][content*="dark"]) .enquire__submit.button.alt,
+    :root:has(meta[name="color-scheme"][content*="dark"]) .enquire__submit {
         color: #11151a;
     }
 
-    .enquire__seal-mark {
+    :root:has(meta[name="color-scheme"][content*="dark"]) .enquire__seal-mark {
         color: #1e2127;
     }
 }

@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.1.10
+Stable tag: 1.1.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -119,6 +119,10 @@ Demando does not store enquiries: the name, email address and message a visitor 
 Full details: [plogins.com/demando/privacy/](https://plogins.com/demando/privacy/)
 
 == Changelog ==
+
+= 1.1.11 =
+* The enquiry dialog scrolls when the form is taller than the screen, so the Send button stays reachable on phones and short laptop screens.
+* Dark dialog colours only on sites that declare dark mode support; light themes keep a light dialog when the visitor's device is set to dark.
 
 = 1.1.10 =
 * Removed an unused field from the PRO notice config that still carried old release wording.
