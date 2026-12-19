@@ -38,6 +38,8 @@ The code is on GitHub at [github.com/wppoland/demando](https://github.com/wppola
 * Settings live under WooCommerce > Product Enquiry.
 * The small CSS and JS load only on product pages. The plugin declares WooCommerce HPOS and Cart &amp; Checkout Blocks compatibility.
 
+Reporting a security issue: email security@wppoland.com, and under our [coordinated disclosure policy](https://plogins.com/security/) we acknowledge reports within 72 hours, assess within 5 working days, and aim to patch or withdraw a confirmed critical issue within 7 days. Security updates are provided for 5 years from the release of each major version.
+
 == Demando Pro ==
 
 Demando Pro is a separate paid plugin that extends Demando.
